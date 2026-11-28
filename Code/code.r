@@ -443,3 +443,142 @@ write_csv(
   carnivore_summary,
   "carnivore_summary.csv"
 )
+
+
+## grafici
+carnivore_summary <- tibble(
+  Species = c("Snow Leopard", "Wolf"),
+  Observations = c(109, 76)
+)
+
+ggplot(carnivore_summary,
+       aes(x = reorder(Species, Observations),
+           y = Observations,
+           fill = Species)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = Observations),
+            hjust = -0.1,
+            size = 5) +
+  coord_flip() +
+  scale_fill_manual(values = c(
+    "Snow Leopard" = "#4575B4",
+    "Wolf" = "#D73027"
+  )) +
+  theme_classic() +
+  labs(
+    title = "Carnivore observations reported by herders",
+    x = NULL,
+    y = "Number of observations"
+  ) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold")
+  )
+
+
+##percentuali
+carnivore_summary <- tibble(
+  Species = c("Snow Leopard", "Wolf"),
+  Observations = c(109, 76)
+) %>%
+  mutate(
+    Percent = round(
+      Observations / sum(Observations) * 100,
+      1
+    )
+  )
+
+ggplot(carnivore_summary,
+       aes(x = "",
+           y = Observations,
+           fill = Species)) +
+  geom_col(width = 1) +
+  coord_polar("y") +
+  geom_text(
+    aes(
+      label = paste0(Percent, "%")
+    ),
+    position = position_stack(vjust = 0.5),
+    color = "white",
+    size = 5
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Snow Leopard" = "#4575B4",
+      "Wolf" = "#D73027"
+    )
+  ) +
+  theme_void() +
+  labs(
+    title = "Relative contribution of carnivore observations"
+  )
+
+## tipologia di bestiame predato
+dep_species <- tibble(
+  Livestock = c("Goat",
+                "Sheep",
+                "Cow",
+                "Horse"),
+  Events = c(48,36,14,12)
+)
+
+ggplot(dep_species,
+       aes(x = reorder(Livestock, Events),
+           y = Events)) +
+  geom_col(
+    fill = "#4D9221"
+  ) +
+  geom_text(
+    aes(label = Events),
+    hjust = -0.1,
+    size = 4.5
+  ) +
+  coord_flip() +
+  theme_classic() +
+  labs(
+    title = "Livestock affected by depredation events",
+    x = NULL,
+    y = "Number of events"
+  )
+
+## predatore per specie predata
+predator_prey <- tibble(
+  Carnivore = c("Snow Leopard",
+                "Wolf",
+                "Snow Leopard",
+                "Snow Leopard",
+                "Snow Leopard",
+                "Wolf"),
+  Livestock = c("Goat",
+                "Sheep",
+                "Cow",
+                "Horse",
+                "Sheep",
+                "Goat"),
+  Events = c(45,32,14,12,4,3)
+)
+
+ggplot(predator_prey,
+       aes(x = Livestock,
+           y = Events,
+           fill = Carnivore)) +
+  geom_col(
+    position = "dodge"
+  ) +
+  geom_text(
+    aes(label = Events),
+    position = position_dodge(0.9),
+    vjust = -0.3
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Snow Leopard" = "#4575B4",
+      "Wolf" = "#D73027"
+    )
+  ) +
+  theme_classic() +
+  labs(
+    title = "Livestock species affected by each carnivore",
+    x = "Livestock species",
+    y = "Number of depredation events"
+  )
