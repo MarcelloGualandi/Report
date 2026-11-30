@@ -759,8 +759,6 @@ loss_by_predator
 
 ````
 
-<img width="994" height="454" alt="Livestock losses attributed to each predator" src="https://github.com/user-attachments/assets/670aef60-fcba-4459-9772-46f7ab470cc3" />
-
 I then checked which predator each prey species is associated with
 
 ````r
