@@ -989,4 +989,159 @@ depredation %>%
 
 <img width="994" height="258" alt="Livestock species affected by each carnivore" src="https://github.com/user-attachments/assets/158f1bbd-5857-4ddd-9c83-cbc3280d0e20" />
 
+## Sutai cameratrapping analysis
+
+I have checked the dataset
+
+I have checked the time range covered by the dataset
+
+````r
+
+range(
+  su$Date,
+  na.rm = TRUE
+)
+
+range(
+  su$DateTimeOriginal,
+  na.rm = TRUE
+)
+
+````
+
+number of events recorded by each station
+
+````r
+
+su %>%
+  count(
+    Station,
+    sort = TRUE
+  )
+
+````
+
+# Independent events
+In the dataset, each row is treated as an independent event. The total number of events is therefore calculated as the number of rows.
+
+````r
+
+events_tbl <- tibble(
+  Independent_events =
+    nrow(su)
+)
+
+events_tbl
+
+````
+
+In addition to the number of independent events, the total number of photographs associated with the events is calculated.
+
+````r
+
+photo_tbl <- su %>%
+  summarise(
+    Total_photos =
+      sum(
+        n_images,
+        na.rm = TRUE
+      ),
+
+    Mean_photos_per_event =
+      mean(
+        n_images,
+        na.rm = TRUE
+      ),
+
+    Max_photos_per_event =
+      max(
+        n_images,
+        na.rm = TRUE
+      )
+  )
+
+photo_tbl
+
+````
+
+The number of stations that have recorded at least one snow leopard sighting is calculated.
+
+````r
+
+station_summary <- su %>%
+  summarise(
+    Stations_with_detections =
+      n_distinct(Station)
+  )
+
+station_summary
+
+````
+
+The number of events recorded by each station is calculated.
+
+````r
+
+station_events <- su %>%
+  count(
+    Station,
+    sort = TRUE
+  )
+
+station_events
+
+````
+
+<img width="826" height="404" alt="carnivore_obs_bylocaliti" src="https://github.com/user-attachments/assets/0f2597c6-735b-4f16-b20d-cf4f5ed0842e" />
+
+
+Calculate the hourly activity of Snow Leopard records, This makes it possible to describe the daily pattern of the readings.
+
+````r
+
+hourly_tbl <- su %>%
+  mutate(
+    Hour =
+      hour(
+        DateTimeOriginal
+      )
+  ) %>%
+  count(Hour)
+
+hourly_tbl
+
+peak_hour <- hourly_tbl %>%
+  slice_max(
+    n,
+    n = 1,
+    with_ties = FALSE
+  )
+
+cat(
+  "Il maggior numero di rilevazioni è stato registrato alle ore ",
+  sprintf(
+    "%02d:00",
+    peak_hour$Hour
+  ),
+  ", con ",
+  peak_hour$n,
+  " eventi.\n",
+  sep = ""
+)
+
+````
+
+<img width="944" height="371" alt="SL_activityPattern" src="https://github.com/user-attachments/assets/d86c3eea-7e9e-4a17-b48d-3417e24582eb" />
+
+# Khork serk cameratrapping analysis
+
+The same analyses were conducted for the Khork area
+
+<img width="690" height="393" alt="Independent snow leopard events by station" src="https://github.com/user-attachments/assets/5cd43bc0-a3f8-4c81-9863-4561b9d9c19e" />
+
+
+<img width="690" height="365" alt="Monthly snow leopard detections" src="https://github.com/user-attachments/assets/9ee9002d-4643-4676-a2ac-f4597f81b675" />
+
+
+<img width="655" height="348" alt="Snow leopard activity pattern" src="https://github.com/user-attachments/assets/9c5d6fc1-667b-4651-a457-fdfdb5818aa2" />
 
